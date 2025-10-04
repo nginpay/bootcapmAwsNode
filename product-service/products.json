@@ -1,0 +1,37 @@
+[
+  {
+    "productName": "Notebook Pro 15",
+    "productDescription": "Notebook com processador Intel i7, 16GB RAM e SSD de 512GB.",
+    "price": 5999.90,
+    "url": "https://example.com/products/notebook-pro-15",
+    "isActive": true
+  },
+  {
+    "productName": "Smartphone X200",
+    "productDescription": "Smartphone com tela AMOLED 6.5', 128GB de memória e câmera tripla.",
+    "price": 2999.00,
+    "url": "https://example.com/products/smartphone-x200",
+    "isActive": false
+  },
+  {
+    "productName": "Fone de Ouvido Wireless",
+    "productDescription": "Fone Bluetooth com cancelamento de ruído e bateria de 30 horas.",
+    "price": 899.50,
+    "url": "https://example.com/products/fone-wireless",
+    "isActive": true
+  },
+  {
+    "productName": "Smart TV 55 UHD",
+    "productDescription": "Smart TV 55 polegadas com resolução 4K e HDR10+.",
+    "price": 3899.99,
+    "url": "https://example.com/products/smart-tv-55",
+    "isActive": false
+  },
+  {
+    "productName": "Cadeira Gamer Ultra",
+    "productDescription": "Cadeira ergonômica com ajuste de altura, reclinação de 180° e apoio para pés.",
+    "price": 1299.90,
+    "url": "https://example.com/products/cadeira-gamer-ultra",
+    "isActive": true
+  }
+]

@@ -1,0 +1,21 @@
+service: product-service
+
+frameworkVersion: "4"
+
+provider:
+  name: aws
+  runtime: nodejs20.x
+
+functions:
+  api:
+    handler: handler.handler
+    events:
+      - httpApi: "*"
+
+plugins:
+  - serverless-offline
+
+custom:
+  serverless-offline:
+    httpPort: 4002   # 👈 define a porta
+    host: 0.0.0.0    # 👈 útil se rodar em Docker e quiser acessar de fora

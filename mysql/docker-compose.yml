@@ -1,0 +1,33 @@
+version: '3.8'
+
+services:
+  mysql:
+    image: mysql:8.0 # Use uma versão estável e recente
+    
+    container_name: mysql_db
+    
+    # Mapeamento de portas: <Porta_Host>:<Porta_Container>
+    ports:
+      # Porta padrão do MySQL para se conectar
+      - "3306:3306"
+      
+    # Configuração de usuário e senha
+    environment:
+      # Define a senha para o usuário 'root'
+      MYSQL_ROOT_PASSWORD: admin
+      
+      # Opcional: Define um banco de dados inicial a ser criado automaticamente
+      MYSQL_DATABASE: fastify_db
+      
+    # Persistência de dados e execução do script de inicialização
+    volumes:
+      # Persistência dos dados do banco de dados
+      - mysql_data:/var/lib/mysql
+      # Copia o script SQL local para o diretório de inicialização do Docker MySQL
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+      
+    restart: always
+
+# Definição do volume para persistência
+volumes:
+  mysql_data:

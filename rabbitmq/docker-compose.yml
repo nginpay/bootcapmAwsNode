@@ -1,0 +1,32 @@
+version: '3.8'
+
+services:
+  rabbitmq:
+    # A imagem com a tag "-management" já inclui o console web (plugin)
+    image: rabbitmq:3-management
+    
+    container_name: rabbitmq
+    
+    # Mapeamento de portas: <Porta_Host>:<Porta_Container>
+    ports:
+      # Porta AMQP (Para o Publisher e Subscriber se conectarem)
+      - "5672:5672"
+      # Porta HTTP do Management Console (o console web)
+      - "15672:15672"
+      
+    # Configuração de usuário e senha
+    environment:
+      # Usuário principal
+      RABBITMQ_DEFAULT_USER: admin
+      # Senha principal
+      RABBITMQ_DEFAULT_PASS: admin
+
+    # Opcional: manter o estado do RabbitMQ em um volume para persistência
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq/
+      - rabbitmq_log:/var/log/rabbitmq/
+
+# Definição dos volumes para persistência
+volumes:
+  rabbitmq_data:
+  rabbitmq_log:

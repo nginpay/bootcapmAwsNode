@@ -57,6 +57,27 @@ app.get("/products/:id", async (req, res) => {
   }
 });
 
+app.get("/products/category/:category", async (req, res) => {
+  try {
+    // Conecta ao Mongo apenas uma vez
+    await initDb();
+
+    const categoryParam = req.params.category;
+
+    // Busca todos os produtos dessa categoria
+    const productList = await products.find({ category: categoryParam }).toArray();
+
+    if (!productList || productList.length === 0) {
+      return res.status(404).json({ error: "Nenhum produto encontrado nessa categoria" });
+    }
+
+    res.json(productList);
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: "Erro ao buscar produto", details: err.message });
+  }
+});
+
 // UPDATE
 app.put("/products/:id", async (req, res) => {
   try {
